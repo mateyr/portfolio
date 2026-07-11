@@ -38,15 +38,21 @@ import Layout from "../layouts/Layout.astro";
     "trail-progress",
   ) as SVGPathElement | null;
 
+  const DONE_COLOR = "#2f6b5e";
+
   const stopPanels: HTMLElement[] = [];
   const dots: HTMLElement[] = [];
+  const dotGlyphs: string[] = [];
   const labels: HTMLElement[] = [];
   for (let i = 0; i <= MAX_SEL; i++) {
     const panel = document.getElementById(`panel-stop-${i}`);
     const dot = document.querySelector(`[data-dot="${i}"]`);
     const label = document.querySelector(`[data-label="${i}"]`);
     if (panel) stopPanels.push(panel as HTMLElement);
-    if (dot) dots.push(dot as HTMLElement);
+    if (dot) {
+      dots.push(dot as HTMLElement);
+      dotGlyphs.push(dot.textContent?.trim() ?? "");
+    }
     if (label) labels.push(label as HTMLElement);
   }
 
@@ -95,9 +101,11 @@ import Layout from "../layouts/Layout.astro";
 
     dots.forEach((dot, i) => {
       const isCur = i === sel;
-      dot.style.background = isCur ? CURRENT_ACCENT : "#faf7f0";
-      dot.style.color = isCur ? "#faf7f0" : "#6f6960";
-      dot.style.borderColor = isCur ? CURRENT_ACCENT : "#c7bda9";
+      const done = sel >= 0 && i < sel;
+      dot.textContent = done ? "✓" : dotGlyphs[i];
+      dot.style.background = isCur ? CURRENT_ACCENT : done ? DONE_COLOR : "#faf7f0";
+      dot.style.color = isCur || done ? "#faf7f0" : "#6f6960";
+      dot.style.borderColor = isCur ? CURRENT_ACCENT : done ? DONE_COLOR : "#c7bda9";
       dot.style.animation = isCur ? "waypulse 2s ease-out infinite" : "none";
     });
     labels.forEach((label, i) => {
