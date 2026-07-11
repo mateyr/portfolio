@@ -43,6 +43,8 @@ import Layout from "../layouts/Layout.astro";
   );
 
   const mapOverlay = document.getElementById("map-overlay");
+  const langEn = document.getElementById("lang-en") as HTMLAnchorElement | null;
+  const langEs = document.getElementById("lang-es") as HTMLAnchorElement | null;
 
   const DONE_COLOR = "#2f6b5e";
 
@@ -99,7 +101,11 @@ import Layout from "../layouts/Layout.astro";
     });
   }
 
-  let sel = -1;
+  const stopParam = new URLSearchParams(location.search).get("stop");
+  let sel =
+    stopParam !== null && Number.isInteger(Number(stopParam))
+      ? Math.max(-1, Math.min(MAX_SEL, Number(stopParam)))
+      : -1;
 
   function pad2(n: number) {
     return n < 9 ? "0" + (n + 1) : "" + (n + 1);
@@ -154,6 +160,11 @@ import Layout from "../layouts/Layout.astro";
         p.style.strokeDashoffset = String(trailLen * (1 - frac));
       });
     }
+
+    const q = sel >= 0 ? `?stop=${sel}` : "";
+    if (langEn) langEn.href = `/${q}`;
+    if (langEs) langEs.href = `/es/${q}`;
+    history.replaceState(null, "", location.pathname + q);
   }
 
   function go(next: number) {
