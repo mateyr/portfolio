@@ -146,6 +146,12 @@ import Layout from "../layouts/Layout.astro";
     const i = Number(el.getAttribute("data-index"));
     if (i <= MAX_SEL) el.addEventListener("click", () => go(i));
   });
+  document
+    .querySelectorAll(".btn-prev-stop")
+    .forEach((el) => el.addEventListener("click", () => go(sel - 1)));
+  document
+    .querySelectorAll(".btn-next-stop")
+    .forEach((el) => el.addEventListener("click", () => go(sel + 1)));
 
   let wheelAcc = 0;
   let wheelLock = 0;
