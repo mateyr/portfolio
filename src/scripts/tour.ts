@@ -229,4 +229,7 @@ export function initTour({ stops, summitAlt, totalLabel }: TourData) {
   );
 
   render();
+  // The Layout's inline <head> script sets this so CSS can show the right
+  // panel before this script runs; from here on render() owns visibility.
+  delete document.documentElement.dataset.stop;
 }

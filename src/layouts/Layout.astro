@@ -1,12 +1,21 @@
 ---
 import { Font } from "astro:assets";
 import "../styles/global.css";
+import { stops } from "../data/stops";
 
 interface Props {
   title?: string;
 }
 
 const { title = "Rodian Matey · Software Engineer" } = Astro.props;
+
+// Pre-JS panel visibility driven by the ?stop= URL param, so reloading (e.g.
+// on language switch) doesn't flash the intro before initTour() runs.
+const stopParamCss =
+  `html[data-stop] #panel-intro{display:none}` +
+  stops
+    .map((_, i) => `html[data-stop="${i}"] #panel-stop-${i}{display:flex}`)
+    .join("");
 ---
 
 <!doctype html>
@@ -20,6 +29,15 @@ const { title = "Rodian Matey · Software Engineer" } = Astro.props;
 
     <Font cssVariable="--font-bricolage-grotesque" preload />
     <Font cssVariable="--font-hanken-grotesk" preload />
+
+    <script is:inline>
+      // Runs before first paint; initTour() clears the attribute on load.
+      const stop = new URLSearchParams(location.search).get("stop");
+      if (stop !== null && /^\d+$/.test(stop)) {
+        document.documentElement.dataset.stop = stop;
+      }
+    </script>
+    <style is:global set:html={stopParamCss}></style>
   </head>
   <body>
     <slot />
