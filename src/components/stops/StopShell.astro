@@ -1,0 +1,32 @@
+---
+import { stops, TOTAL_LABEL } from "../../data/stops";
+
+interface Props {
+  id: number;
+}
+
+const { id } = Astro.props;
+const stop = stops.find((s) => s.id === id)!;
+const pad2 = (n: number) => (n < 9 ? "0" + (n + 1) : "" + (n + 1));
+---
+
+<div
+  id={`panel-stop-${id}`}
+  class="hidden flex-1 basis-95 min-h-107.5 flex-col bg-panel border border-[#e2d9c9] rounded-[18px] px-8 py-7.5 overflow-auto"
+  style="animation:fadeup .5s ease;"
+>
+  <div class="flex items-baseline gap-3 mb-3.5">
+    <span
+      class="text-[11.5px] tracking-[0.16em] uppercase text-(--acc) font-bold"
+    >
+      Stop {pad2(id)}/{TOTAL_LABEL} · {stop.label}
+    </span>
+    <span
+      class="ml-auto text-[11.5px] tracking-widest text-[#8a8378] font-semibold shrink-0"
+    >
+      ▲ {stop.alt} m
+    </span>
+  </div>
+
+  <slot />
+</div>

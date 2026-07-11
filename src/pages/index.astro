@@ -1,13 +1,168 @@
 ---
-import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
+import IntroPanel from "../components/IntroPanel.astro";
+import MapPanel from "../components/MapPanel.astro";
+import StopPanel from "../components/StopPanel.astro";
+import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout>
   <div
+    id="app-root"
     class="h-screen flex flex-col bg-bg text-ink font-body text-[15.5px] leading-[1.6] antialiased overflow-hidden"
   >
     <Header />
-    <main class="flex-1 min-h-0"></main>
+    <main class="flex-1 flex flex-wrap gap-4 p-4 overflow-auto min-h-0">
+      <IntroPanel />
+      <StopPanel />
+      <MapPanel />
+    </main>
   </div>
 </Layout>
+
+<script>
+  import { stops, SUMMIT_ALT } from "../data/stops";
+
+  const MAX_SEL = stops.length - 1;
+  const CURRENT_ACCENT = "#c25a2b";
+
+  const root = document.getElementById("app-root");
+  const panelIntro = document.getElementById("panel-intro");
+  const counter = document.getElementById("stop-counter");
+  const elevBar = document.getElementById("elev-bar");
+  const elevText = document.getElementById("elev-text");
+  const trailBase = document.getElementById(
+    "trail-base",
+  ) as SVGPathElement | null;
+  const trailProgress = document.getElementById(
+    "trail-progress",
+  ) as SVGPathElement | null;
+
+  const stopPanels: HTMLElement[] = [];
+  const dots: HTMLElement[] = [];
+  const labels: HTMLElement[] = [];
+  for (let i = 0; i <= MAX_SEL; i++) {
+    const panel = document.getElementById(`panel-stop-${i}`);
+    const dot = document.querySelector(`[data-dot="${i}"]`);
+    const label = document.querySelector(`[data-label="${i}"]`);
+    if (panel) stopPanels.push(panel as HTMLElement);
+    if (dot) dots.push(dot as HTMLElement);
+    if (label) labels.push(label as HTMLElement);
+  }
+
+  const ALTS = stops.map((s) => s.alt);
+
+  // Trail fraction for each waypoint: nearest point on the path to its (x, y).
+  const COORDS = stops.map((s) => ({ x: s.x, y: s.y }));
+  let fracs: number[] | null = null;
+  let trailLen = 0;
+  if (trailBase) {
+    trailLen = trailBase.getTotalLength();
+    fracs = COORDS.map((c) => {
+      let best = 0;
+      let bd = Infinity;
+      for (let i = 0; i <= 300; i++) {
+        const s = i / 300;
+        const pt = trailBase.getPointAtLength(s * trailLen);
+        const d = (pt.x - c.x) ** 2 + (pt.y - c.y) ** 2;
+        if (d < bd) {
+          bd = d;
+          best = s;
+        }
+      }
+      return best;
+    });
+  }
+
+  let sel = -1;
+
+  function pad2(n: number) {
+    return n < 9 ? "0" + (n + 1) : "" + (n + 1);
+  }
+
+  function render() {
+    if (panelIntro) panelIntro.classList.toggle("hidden", sel !== -1);
+    stopPanels.forEach((p, i) => p.classList.toggle("hidden", sel !== i));
+
+    if (counter) {
+      counter.textContent = sel < 0 ? "— / 06" : `${pad2(sel)} / 06`;
+    }
+
+    const alt = sel < 0 ? 0 : ALTS[sel];
+    if (elevText) elevText.textContent = `${alt.toLocaleString("en-US")} m`;
+    if (elevBar)
+      elevBar.style.height = `${sel < 0 ? 1.5 : (alt / SUMMIT_ALT) * 100}%`;
+
+    dots.forEach((dot, i) => {
+      const isCur = i === sel;
+      dot.style.background = isCur ? CURRENT_ACCENT : "#faf7f0";
+      dot.style.color = isCur ? "#faf7f0" : "#6f6960";
+      dot.style.borderColor = isCur ? CURRENT_ACCENT : "#c7bda9";
+      dot.style.animation = isCur ? "waypulse 2s ease-out infinite" : "none";
+    });
+    labels.forEach((label, i) => {
+      const isCur = i === sel;
+      label.style.color = isCur ? "#23201b" : "#8a8378";
+      label.style.fontWeight = isCur ? "700" : "600";
+    });
+
+    if (trailProgress && fracs) {
+      const frac = sel < 0 ? 0.015 : fracs[sel];
+      trailProgress.style.strokeDasharray = String(trailLen);
+      trailProgress.style.strokeDashoffset = String(trailLen * (1 - frac));
+    }
+  }
+
+  function go(next: number) {
+    sel = Math.max(-1, Math.min(MAX_SEL, next));
+    render();
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") go(sel + 1);
+    else if (e.key === "ArrowLeft") go(sel - 1);
+  });
+
+  document.getElementById("btn-begin")?.addEventListener("click", () => go(0));
+  document.getElementById("wp-start")?.addEventListener("click", () => go(-1));
+  document.querySelectorAll("[data-index]").forEach((el) => {
+    const i = Number(el.getAttribute("data-index"));
+    if (i <= MAX_SEL) el.addEventListener("click", () => go(i));
+  });
+
+  let wheelAcc = 0;
+  let wheelLock = 0;
+  root?.addEventListener(
+    "wheel",
+    (e) => {
+      let el = e.target as HTMLElement | null;
+      while (el && el !== root) {
+        const overflowY = getComputedStyle(el).overflowY;
+        if (
+          (overflowY === "auto" || overflowY === "scroll") &&
+          el.scrollHeight > el.clientHeight + 2
+        ) {
+          const down = e.deltaY > 0;
+          if (
+            (down && el.scrollTop + el.clientHeight < el.scrollHeight - 1) ||
+            (!down && el.scrollTop > 0)
+          )
+            return;
+        }
+        el = el.parentElement;
+      }
+      e.preventDefault();
+      const now = Date.now();
+      if (now < wheelLock) return;
+      wheelAcc += e.deltaY;
+      if (Math.abs(wheelAcc) > 90) {
+        go(sel + (wheelAcc > 0 ? -1 : 1));
+        wheelAcc = 0;
+        wheelLock = now + 400;
+      }
+    },
+    { passive: false },
+  );
+
+  render();
+</script>
