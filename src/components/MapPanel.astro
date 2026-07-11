@@ -48,33 +48,41 @@ const waypoints = [
       class="w-3.25 h-3.25 rounded-full bg-ink border-[2.5px] border-bg shadow-[0_0_0_1.5px_#23201b]"
     ></span>
     <span
-      class="absolute bottom-full left-0 mb-0.5 whitespace-nowrap text-[10.5px] uppercase tracking-[0.12em] font-semibold text-[#6f6960]"
+      class="absolute top-[75%] -left-5 ml-1.5 whitespace-nowrap rounded-[3px] px-1 py-0.5 text-[10.5px] uppercase tracking-[0.12em] font-semibold text-[#6f6960]"
       >Managua · 0 m</span
     >
   </button>
 
   {
-    waypoints.map((w, i) => (
-      <button
-        type="button"
-        data-index={i}
-        class="absolute -translate-x-1/2 -translate-y-1/2 w-11.5 h-11.5 flex items-center justify-center bg-transparent border-none cursor-pointer p-0"
-        style={`left:${w.x}%; top:${w.y}%;`}
-      >
-        <span
-          data-dot={i}
-          class="w-7.75 h-7.75 rounded-full flex items-center justify-center font-heading text-xs font-bold bg-panel text-[#6f6960] border-2 border-[#c7bda9] transition-colors duration-300"
+    waypoints.map((w, i) => {
+      const isEdge = i === 0 || i === waypoints.length - 1;
+      return (
+        <button
+          type="button"
+          data-index={i}
+          class="absolute -translate-x-1/2 -translate-y-1/2 w-11.5 h-11.5 flex items-center justify-center bg-transparent border-none cursor-pointer p-0"
+          style={`left:${w.x}%; top:${w.y}%;`}
         >
-          {w.glyph}
-        </span>
-        <span
-          data-label={i}
-          class="absolute top-full left-1/2 -translate-x-1/2 mt-px whitespace-nowrap text-[10.5px] uppercase tracking-[0.12em] font-semibold text-[#8a8378] transition-colors duration-300"
-        >
-          {w.label}
-        </span>
-      </button>
-    ))
+          <span
+            data-dot={i}
+            class="w-7.75 h-7.75 rounded-full flex items-center justify-center font-heading text-xs font-bold bg-panel text-[#6f6960] border-2 border-[#c7bda9] transition-colors duration-300"
+          >
+            {w.glyph}
+          </span>
+          <span
+            data-label={i}
+            class="absolute top-full left-1/2 -translate-x-1/2 mt-px whitespace-nowrap text-[10.5px] uppercase tracking-[0.12em] font-semibold text-[#8a8378] transition-colors duration-300"
+            style={
+              isEdge
+                ? "background:#efe9dc; padding:1px 5px; border-radius:4px;"
+                : ""
+            }
+          >
+            {w.label}
+          </span>
+        </button>
+      );
+    })
   }
 
   <div
