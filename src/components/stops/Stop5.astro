@@ -1,0 +1,93 @@
+---
+import StopShell from "./StopShell.astro";
+
+const rows = [
+  {
+    mark: "✓",
+    markColor: "#2f6b5e",
+    name: "Cañón de Somoto",
+    note: "canyoning",
+    status: "logged",
+    statusColor: "#2f6b5e",
+  },
+  {
+    mark: "✓",
+    markColor: "#2f6b5e",
+    name: "Cerro Negro",
+    note: "volcano boarding",
+    status: "logged",
+    statusColor: "#2f6b5e",
+  },
+  {
+    mark: "✓",
+    markColor: "#2f6b5e",
+    name: "Volcán Masaya",
+    note: "Active volcano",
+    status: "logged",
+    statusColor: "#2f6b5e",
+  },
+  {
+    mark: "✓",
+    markColor: "#2f6b5e",
+    name: "Estelí",
+    note: "northern highlands",
+    status: "logged",
+    statusColor: "#2f6b5e",
+  },
+  {
+    mark: "○",
+    markColor: "#a49d90",
+    name: "Isla de Ometepe",
+    note: "two volcanoes, one island",
+    status: "next",
+    statusColor: "#a49d90",
+  },
+  {
+    mark: "★",
+    markColor: "#c25a2b",
+    name: "El Chaltén, Patagonia",
+    note: "Fitz Roy, 3,405 m",
+    status: "the dream",
+    statusColor: "#c25a2b",
+  },
+];
+---
+
+<StopShell id={5}>
+  <h2
+    class="m-0 mb-1 font-heading text-2xl font-bold tracking-[-0.02em] leading-[1.15]"
+  >
+    Off the clock
+  </h2>
+  <div class="text-sm text-[#8a8378] mb-4.5">
+    Canyons, highlands and volcanoes
+  </div>
+
+  <p class="m-0 mb-4 text-[14.5px] leading-[1.65] text-[#4a463e]">
+    When I'm not shipping code I'm on a trail — around Nicaragua for now, with
+    bigger peaks on the list.
+  </p>
+
+  <div class="flex flex-col">
+    {
+      rows.map((r) => (
+        <div class="flex items-baseline gap-3 py-2.75 border-t border-[#e6ddce]">
+          <span
+            class="text-sm w-4 shrink-0 text-center"
+            style={`color:${r.markColor}`}
+          >
+            {r.mark}
+          </span>
+          <span class="font-heading text-[15px] font-semibold">{r.name}</span>
+          <span class="text-[12.5px] text-[#a49d90]">{r.note}</span>
+          <span
+            class="ml-auto text-[10.5px] tracking-[0.12em] uppercase font-bold shrink-0"
+            style={`color:${r.statusColor}`}
+          >
+            {r.status}
+          </span>
+        </div>
+      ))
+    }
+  </div>
+</StopShell>

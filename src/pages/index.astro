@@ -21,7 +21,7 @@ import Layout from "../layouts/Layout.astro";
 </Layout>
 
 <script>
-  import { stops, SUMMIT_ALT } from "../data/stops";
+  import { stops, SUMMIT_ALT, TOTAL_LABEL } from "../data/stops";
 
   const MAX_SEL = stops.length - 1;
   const CURRENT_ACCENT = "#c25a2b";
@@ -91,7 +91,8 @@ import Layout from "../layouts/Layout.astro";
     stopPanels.forEach((p, i) => p.classList.toggle("hidden", sel !== i));
 
     if (counter) {
-      counter.textContent = sel < 0 ? "— / 06" : `${pad2(sel)} / 06`;
+      counter.textContent =
+        sel < 0 ? `— / ${TOTAL_LABEL}` : `${pad2(sel)} / ${TOTAL_LABEL}`;
     }
 
     const alt = sel < 0 ? 0 : ALTS[sel];
@@ -103,9 +104,17 @@ import Layout from "../layouts/Layout.astro";
       const isCur = i === sel;
       const done = sel >= 0 && i < sel;
       dot.textContent = done ? "✓" : dotGlyphs[i];
-      dot.style.background = isCur ? CURRENT_ACCENT : done ? DONE_COLOR : "#faf7f0";
+      dot.style.background = isCur
+        ? CURRENT_ACCENT
+        : done
+          ? DONE_COLOR
+          : "#faf7f0";
       dot.style.color = isCur || done ? "#faf7f0" : "#6f6960";
-      dot.style.borderColor = isCur ? CURRENT_ACCENT : done ? DONE_COLOR : "#c7bda9";
+      dot.style.borderColor = isCur
+        ? CURRENT_ACCENT
+        : done
+          ? DONE_COLOR
+          : "#c7bda9";
       dot.style.animation = isCur ? "waypulse 2s ease-out infinite" : "none";
     });
     labels.forEach((label, i) => {
