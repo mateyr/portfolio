@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #f3eee4;
+  --color-panel: #faf7f0;
+  --color-ink: #23201b;
+  --color-border: #e0d7c7;
+}
+
+@theme inline {
+  --font-heading: var(--font-bricolage-grotesque);
+  --font-body: var(--font-hanken-grotesk);
+}
+
+:root {
+  --acc: #c25a2b;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-bg);
+}
+
+::selection {
+  background: var(--acc);
+  color: var(--color-panel);
+}
