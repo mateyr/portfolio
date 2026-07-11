@@ -1,0 +1,40 @@
+---
+import { waypoints } from "../data/map";
+---
+
+<div
+  id="mobile-map-bar"
+  class="flex md:hidden items-center gap-2.5 px-4 py-2.5 border-b border-border bg-panel shrink-0"
+>
+  <div class="flex items-center gap-1.5 flex-1 overflow-x-auto">
+    <button
+      type="button"
+      id="mobile-bar-start"
+      data-index="-1"
+      data-dot="-1"
+      aria-label="Managua · 0 m"
+      class="mobile-bar-dot shrink-0 w-6.5 h-6.5 rounded-full flex items-center justify-center font-heading text-[10px] font-bold bg-panel text-[#6f6960] border-2 border-[#c7bda9] transition-colors duration-300"
+    >
+      ⌂
+    </button>
+    {
+      waypoints.map((w, i) => (
+        <button
+          type="button"
+          data-index={i}
+          data-dot={i}
+          class="mobile-bar-dot shrink-0 w-6.5 h-6.5 rounded-full flex items-center justify-center font-heading text-[10px] font-bold bg-panel text-[#6f6960] border-2 border-[#c7bda9] transition-colors duration-300"
+        >
+          {w.glyph}
+        </button>
+      ))
+    }
+  </div>
+  <button
+    type="button"
+    id="btn-open-map"
+    class="shrink-0 flex items-center gap-1.5 text-xs font-bold text-ink bg-bg border border-[#dcd3c3] rounded-full px-3 py-1.75 cursor-pointer"
+  >
+    🗺 View map
+  </button>
+</div>
