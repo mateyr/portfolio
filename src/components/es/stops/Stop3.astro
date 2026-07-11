@@ -1,0 +1,69 @@
+---
+import StopShell from "./StopShell.astro";
+
+const projects = [
+  {
+    title: "Sisprenic",
+    sub: "Proyecto personal · en despliegue",
+    desc: "Una expedición en solitario: un proyecto personal full-stack, actualmente en despliegue — construido de principio a fin, desde el modelo de datos y la lógica backend hasta la interfaz.",
+    liveUrl: "",
+    codeUrl: "https://github.com/mateyr",
+    showLive: true,
+  },
+  {
+    title: "Mail2Ticket",
+    sub: "Herramienta interna de automatización · en uso diario",
+    desc: "Un CLI potenciado por IA que transforma correos de Outlook en borradores de tickets de soporte estructurados usando Microsoft Graph y Gemini, construido para eliminar trabajo manual repetitivo y agilizar la creación de tickets.",
+    codeUrl: "https://github.com/mateyr/mail2ticket",
+    showLive: false,
+  },
+];
+---
+
+<StopShell id={3}>
+  <div class="flex flex-col gap-6">
+    {
+      projects.map((p, i) => {
+        const hasLive = !!p.liveUrl?.trim();
+        return (
+          <div class:list={[i > 0 && "pt-6 border-t border-[#e6ddce]"]}>
+            <h2 class="m-0 mb-1 font-heading text-2xl font-bold tracking-[-0.02em] leading-[1.15]">
+              {p.title}
+            </h2>
+            <div class="text-sm text-[#8a8378] mb-4.5">{p.sub}</div>
+
+            <p class="m-0 mb-5 text-[14.5px] leading-[1.65] text-[#4a463e]">
+              {p.desc}
+            </p>
+
+            <div class="flex flex-wrap gap-2.5">
+              {p.showLive && (
+                <a
+                  href={hasLive ? p.liveUrl : "#"}
+                  target="_blank"
+                  rel="noopener"
+                  class:list={[
+                    "inline-flex items-center gap-2 text-[13.5px] font-bold no-underline rounded-full px-4.5 py-2.5 border",
+                    hasLive
+                      ? "text-panel bg-(--acc) border-(--acc) cursor-pointer"
+                      : "text-[#a49d90] bg-transparent border-[#dcd3c3] cursor-not-allowed pointer-events-none",
+                  ]}
+                >
+                  Ver en vivo <span aria-hidden="true">→</span>
+                </a>
+              )}
+              <a
+                href={p.codeUrl}
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-2 text-[13.5px] font-semibold no-underline text-ink border border-[#d6ccbb] rounded-full px-4.5 py-2.5 hover:border-ink"
+              >
+                Código <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
+</StopShell>

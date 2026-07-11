@@ -1,0 +1,46 @@
+---
+import StopShell from "./StopShell.astro";
+
+const groups = [
+  {
+    label: "Backend",
+    items: [".NET", "ASP.NET Core", "EF Core", "Ruby on Rails"],
+  },
+  {
+    label: "Frontend",
+    items: ["React", "Angular", "TypeScript", "JavaScript"],
+  },
+  { label: "Datos", items: ["SQL Server", "PostgreSQL"] },
+  { label: "Herramientas", items: ["Docker", "Git", "Linux"] },
+];
+---
+
+<StopShell id={4}>
+  <h2
+    class="m-0 mb-1 font-heading text-2xl font-bold tracking-[-0.02em] leading-[1.15]"
+  >
+    Lo que llevo
+  </h2>
+  <div class="text-sm text-[#8a8378] mb-4.5">
+    Herramientas que se han ganado su peso
+  </div>
+
+  <div class="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-4.5">
+    {
+      groups.map((grp) => (
+        <div>
+          <div class="text-[11px] text-[#8a8378] uppercase tracking-[0.14em] mb-2.5 font-bold">
+            {grp.label}
+          </div>
+          <div class="flex flex-wrap gap-1.75">
+            {grp.items.map((it) => (
+              <span class="text-[12.5px] font-medium text-[#3a3730] border border-border rounded-full px-2.75 py-1.25 bg-bg">
+                {it}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</StopShell>

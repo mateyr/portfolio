@@ -1,0 +1,38 @@
+---
+import StopShell from "./StopShell.astro";
+
+const bullets = [
+  "Integré APIs externas en plataformas basadas en WordPress para automatizar la obtención de datos y extender la funcionalidad principal.",
+  "Desarrollé módulos de autenticación con Django y Firebase, implementando login multi-proveedor con Google, Facebook y GitHub",
+  "Optimicé la funcionalidad del sitio y el comportamiento del frontend según los requerimientos del cliente, mejorando la usabilidad y la experiencia general de usuario",
+  "Colaboré directamente con clientes para entregar soluciones prácticas orientadas al negocio en entornos remotos",
+];
+---
+
+<StopShell id={1}>
+  <h2
+    class="m-0 mb-1 font-heading text-2xl font-bold tracking-[-0.02em] leading-[1.15]"
+  >
+    Desarrollador Web
+  </h2>
+  <div class="text-sm text-[#8a8378] mb-4.5">
+    Freelance — Remoto · Abr — Jun 2024
+  </div>
+
+  <p class="m-0 mb-5 text-[14.5px] leading-[1.65] text-[#4a463e]">
+    Desarrollador Web freelance entregando soluciones web a medida, flujos de
+    autenticación e integraciones con terceros usando WordPress, Django,
+    Firebase y JavaScript.
+  </p>
+
+  <ul class="max-w-[95%] m-0 p-0 list-none flex flex-col gap-2.75">
+    {
+      bullets.map((b) => (
+        <li class="relative pl-5 text-[14.5px] leading-[1.62] text-[#4a463e]">
+          <span class="absolute left-0 top-2 w-1.5 h-1.5 rounded-full bg-(--acc)" />
+          {b}
+        </li>
+      ))
+    }
+  </ul>
+</StopShell>

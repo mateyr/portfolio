@@ -33,4 +33,8 @@ export default defineConfig({
       styles: ["italic"],
     },
   ],
+  i18n: {
+    locales: ["en", "es"],
+    defaultLocale: "en",
+  },
 });

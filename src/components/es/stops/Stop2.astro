@@ -1,0 +1,39 @@
+---
+import StopShell from "./StopShell.astro";
+
+const bullets = [
+  "Desarrollé el módulo principal de carga académica usado por jefes de departamento, directores de programa y administración académica para flujos de planificación, revisión y aprobación.",
+  "Migré módulos y flujos de trabajo legados a aplicaciones web modernas, mejorando la mantenibilidad y los procesos operativos en sistemas existentes.",
+  "Diseñé e implementé APIs REST, lógica de negocio backend y funcionalidades empresariales en plataformas académicas y administrativas",
+  "Trabajé con SQL Server, resolviendo incidencias en producción, optimizando consultas y procedimientos almacenados, y mejorando la confiabilidad de aplicaciones existentes.",
+  "Integré autenticación y autorización en el sistema de gestión de bodega de la universidad (React), mejorando el manejo de estado y la usabilidad.",
+];
+---
+
+<StopShell id={2}>
+  <h2
+    class="m-0 mb-2 font-heading text-2xl font-bold tracking-[-0.02em] leading-[1.15]"
+  >
+    Desarrollador Backend .NET
+  </h2>
+  <div class="text-sm text-[#8a8378] mb-2">
+    Universidad Nacional de Ingeniería · Ago 2024 — Presente
+  </div>
+
+  <p class="m-0 mb-4 text-[14.5px] leading-[1.65] text-[#4a463e]">
+    Ingeniero de Software modernizando sistemas académicos y administrativos con
+    C#, .NET, ASP.NET Core, Angular, React y SQL Server, incluyendo SIRA, una
+    plataforma académica en uso desde aproximadamente 2006.
+  </p>
+
+  <ul class="max-w-[95%] mb-0.5 p-0 list-none flex flex-col gap-2.75">
+    {
+      bullets.map((b) => (
+        <li class="relative pl-5 text-[14.5px] leading-[1.62] text-[#4a463e]">
+          <span class="absolute left-0 top-2 w-1.5 h-1.5 rounded-full bg-(--acc)" />
+          {b}
+        </li>
+      ))
+    }
+  </ul>
+</StopShell>

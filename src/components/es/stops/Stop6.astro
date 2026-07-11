@@ -1,0 +1,68 @@
+---
+import StopShell from "./StopShell.astro";
+---
+
+<StopShell id={6}>
+  <h2
+    class="m-0 mb-1 font-heading text-2xl font-bold tracking-[-0.02em] leading-[1.15]"
+  >
+    La vista es mejor compartida
+  </h2>
+  <div class="text-sm text-[#8a8378] mb-4.5">Fitz Roy · 3,405 m</div>
+
+  <p class="m-0 mb-5.5 text-[14.5px] leading-[1.65] text-[#4a463e]">
+    Disponible para roles remotos. Escríbeme para construir algo — o para
+    intercambiar recomendaciones de rutas.
+  </p>
+
+  <div class="flex flex-wrap gap-2.5 mb-5.5">
+    <button
+      type="button"
+      id="copy-email-btn"
+      class="inline-flex items-center gap-2.25 bg-(--acc) text-panel border-none font-inherit text-[13.5px] font-bold rounded-full px-5 py-2.75 cursor-pointer"
+    >
+      Copiar mi email
+    </button>
+    <a
+      href="https://www.linkedin.com/in/mateyr"
+      target="_blank"
+      rel="noopener"
+      class="inline-flex items-center gap-2 text-[13.5px] font-semibold no-underline text-ink border border-[#d6ccbb] rounded-full px-5 py-2.75 hover:border-ink"
+    >
+      LinkedIn <span aria-hidden="true">↗</span>
+    </a>
+    <a
+      href="https://github.com/mateyr"
+      target="_blank"
+      rel="noopener"
+      class="inline-flex items-center gap-2 text-[13.5px] font-semibold no-underline text-ink border border-[#d6ccbb] rounded-full px-5 py-2.75 hover:border-ink"
+    >
+      GitHub <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+  <div class="text-[13px] text-[#8a8378] flex flex-wrap gap-1.5">
+    <span>rodianmatey@gmail.com</span>
+    <span class="text-[#cfc5b3]">·</span>
+    <span class="text-[#cfc5b3]">·</span>
+    <span>Disponible para roles remotos</span>
+  </div>
+</StopShell>
+
+<script>
+  const btn = document.getElementById("copy-email-btn");
+  const DEFAULT_LABEL = "Copiar mi email";
+  const COPIED_LABEL = "Copiado ✓";
+  let resetTimer: ReturnType<typeof setTimeout>;
+
+  btn?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("rodianmatey@gmail.com");
+    } catch {}
+    btn.textContent = COPIED_LABEL;
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      btn.textContent = DEFAULT_LABEL;
+    }, 1500);
+  });
+</script>

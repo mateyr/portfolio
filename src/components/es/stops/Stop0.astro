@@ -1,0 +1,38 @@
+---
+import StopShell from "./StopShell.astro";
+
+const bullets = [
+  "Desarrollé nuevas funcionalidades y lógica backend usando Ruby on Rails en distintos módulos del ERP y flujos de negocio.",
+  "Diseñé e implementé APIs REST para aplicaciones móviles e integraciones externas.",
+  "Trabajé con PostgreSQL, optimizando consultas y mejorando funcionalidad existente en producción.",
+  "Resolví incidencias en producción y colaboré con otros desarrolladores para entregar software confiable.",
+];
+---
+
+<StopShell id={0}>
+  <h2
+    class="m-0 mb-1 font-heading text-2xl font-bold tracking-[-0.02em] leading-[1.15]"
+  >
+    Desarrollador Ruby on Rails
+  </h2>
+  <div class="text-sm text-[#8a8378] mb-4.5">
+    AG Software · Jun 2023 – Ene 2024
+  </div>
+
+  <p class="m-0 mb-5 text-[14.5px] leading-[1.65] text-[#4a463e]">
+    Desarrollador Ruby on Rails contribuyendo a AG Negocios, una de las
+    plataformas ERP más utilizadas en Nicaragua, desarrollando y manteniendo
+    funcionalidad ERP crítica para el negocio en entornos de producción.
+  </p>
+
+  <ul class="max-w-[95%] m-0 p-0 list-none flex flex-col gap-2.75">
+    {
+      bullets.map((b) => (
+        <li class="relative pl-5 text-[14.5px] leading-[1.62] text-[#4a463e]">
+          <span class="absolute left-0 top-2 w-1.5 h-1.5 rounded-full bg-(--acc)" />
+          {b}
+        </li>
+      ))
+    }
+  </ul>
+</StopShell>

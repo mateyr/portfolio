@@ -1,0 +1,59 @@
+---
+import { stops, TOTAL_LABEL } from "../../../data/stops.es";
+
+interface Props {
+  id: number;
+}
+
+const { id } = Astro.props;
+const stop = stops.find((s) => s.id === id)!;
+const pad2 = (n: number) => (n < 9 ? "0" + (n + 1) : "" + (n + 1));
+
+const START_LABEL = "Inicio — Managua";
+const prevLabel = id <= 0 ? START_LABEL : stops[id - 1].label;
+const hasNext = id < stops.length - 1;
+const nextLabel = hasNext ? stops[id + 1].label : "";
+---
+
+<div
+  id={`panel-stop-${id}`}
+  class="hidden flex-1 basis-95 min-h-107.5 flex flex-col bg-panel border border-[#e2d9c9] rounded-[18px] px-8 py-7.5 overflow-auto"
+  style="animation:fadeup .5s ease;"
+>
+  <div class="flex items-baseline gap-3 mb-3.5">
+    <span
+      class="text-[11.5px] tracking-[0.16em] uppercase text-(--acc) font-bold"
+    >
+      Parada {pad2(id)}/{TOTAL_LABEL} · {stop.label}
+    </span>
+    <span
+      class="ml-auto text-[11.5px] tracking-widest text-[#8a8378] font-semibold shrink-0"
+    >
+      ▲ {stop.alt} m
+    </span>
+  </div>
+
+  <slot />
+
+  <div
+    class="mt-auto pt-5.5 flex items-center gap-2.5 border-t border-[#e6ddce]"
+  >
+    <button
+      type="button"
+      class="btn-prev-stop inline-flex items-center gap-1.75 bg-transparent border-none font-inherit text-[13px] font-semibold text-[#8a8378] cursor-pointer px-2.5 py-2 rounded-lg hover:text-ink"
+    >
+      ← {prevLabel}
+    </button>
+    <div class="flex-1"></div>
+    {
+      hasNext && (
+        <button
+          type="button"
+          class="btn-next-stop inline-flex items-center gap-2 bg-transparent border border-(--acc) text-(--acc) font-inherit text-[13px] font-bold cursor-pointer px-4.25 py-2.25 rounded-full hover:bg-(--acc) hover:text-panel"
+        >
+          {nextLabel} →
+        </button>
+      )
+    }
+  </div>
+</div>
